@@ -537,6 +537,8 @@ docs/UpdateStackTokenInput.md
 docs/UpdateTitleRequest.md
 docs/UpgradeIntegrationProviderRevisionInput.md
 docs/UptimeCheck.md
+docs/UptimeCheckDetail.md
+docs/UptimeCheckIncident.md
 docs/UptimeCheckOverview.md
 docs/User.md
 docs/UserAPI.md
@@ -1022,6 +1024,8 @@ model_update_stack_token_input.go
 model_update_title_request.go
 model_upgrade_integration_provider_revision_input.go
 model_uptime_check.go
+model_uptime_check_detail.go
+model_uptime_check_incident.go
 model_uptime_check_overview.go
 model_url_response.go
 model_user.go

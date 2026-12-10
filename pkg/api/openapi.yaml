@@ -16245,6 +16245,43 @@ paths:
       summary: List uptime checks
       tags:
       - app-routes
+  /uptime-checks/{id}:
+    get:
+      description: "Returns one uptime check of a custom domain with its outages of\
+        \ the last 30 days, newest first. Like the list, it needs organization-wide\
+        \ view access, and the check's app environment must be one the caller can\
+        \ view. Change its settings through the update endpoint of its route."
+      operationId: getUptimeCheck
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UptimeCheckDetail'
+          description: Uptime check
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+        "4XX":
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+      summary: Get an uptime check
+      tags:
+      - app-routes
   /app-routes/{id}/uptime-check:
     put:
       description: "Changes the uptime check of the route's domain. A domain has one\
@@ -27628,6 +27665,111 @@ components:
         state: UNKNOWN
         id: 2
         requireSuccess: true
+    UptimeCheckDetail:
+      allOf:
+      - $ref: '#/components/schemas/UptimeCheck'
+      - properties:
+          incidents:
+            description: "The outages that started or continued in the last 30 days,\
+              \ newest first."
+            items:
+              $ref: '#/components/schemas/UptimeCheckIncident'
+            type: array
+        required:
+        - incidents
+        type: object
+      example:
+        lastStatusCode: 0
+        resolvedAt: 2000-01-23T04:56:07.000+00:00
+        downSince: 2000-01-23T04:56:07.000+00:00
+        lastResponseMs: 6
+        inactiveReason: SWITCHED_OFF
+        uptime30d: 2.3021358869347655
+        lastErrorKind: lastErrorKind
+        enabled: true
+        appInstanceId: 5
+        path: path
+        lastCheckedAt: 2000-01-23T04:56:07.000+00:00
+        routeId: 5
+        incidents30d: 7
+        host: host
+        incidents:
+        - resolvedAt: 2000-01-23T04:56:07.000+00:00
+          startedAt: 2000-01-23T04:56:07.000+00:00
+          pausedAt: 2000-01-23T04:56:07.000+00:00
+          id: 9
+          downTaskId: 2
+          errorKind: errorKind
+          recoveredTaskId: 4
+          statusCode: 3
+        - resolvedAt: 2000-01-23T04:56:07.000+00:00
+          startedAt: 2000-01-23T04:56:07.000+00:00
+          pausedAt: 2000-01-23T04:56:07.000+00:00
+          id: 9
+          downTaskId: 2
+          errorKind: errorKind
+          recoveredTaskId: 4
+          statusCode: 3
+        state: UNKNOWN
+        id: 1
+        requireSuccess: true
+    UptimeCheckIncident:
+      example:
+        resolvedAt: 2000-01-23T04:56:07.000+00:00
+        startedAt: 2000-01-23T04:56:07.000+00:00
+        pausedAt: 2000-01-23T04:56:07.000+00:00
+        id: 9
+        downTaskId: 2
+        errorKind: errorKind
+        recoveredTaskId: 4
+        statusCode: 3
+      properties:
+        id:
+          type: integer
+        startedAt:
+          format: date-time
+          type: string
+        resolvedAt:
+          description: When the domain answered again. Null while the outage goes
+            on.
+          format: date-time
+          nullable: true
+          type: string
+        pausedAt:
+          description: "Since when the domain is checked once an hour, because the\
+            \ outage has lasted 7 days."
+          format: date-time
+          nullable: true
+          type: string
+        errorKind:
+          description: "Why the check failed when the outage started, such as dns,\
+            \ connect, tls, timeout, server_error or unexpected_status."
+          type: string
+        statusCode:
+          description: "The HTTP status the domain answered with when the outage started,\
+            \ if it answered."
+          nullable: true
+          type: integer
+        downTaskId:
+          description: The automatic task recorded when the outage started. Its log
+            shows why the check failed.
+          nullable: true
+          type: integer
+        recoveredTaskId:
+          description: The automatic task recorded when the domain came back. Null
+            while the outage goes on.
+          nullable: true
+          type: integer
+      required:
+      - downTaskId
+      - errorKind
+      - id
+      - pausedAt
+      - recoveredTaskId
+      - resolvedAt
+      - startedAt
+      - statusCode
+      type: object
     AppRoute:
       example:
         private: true

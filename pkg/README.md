@@ -168,6 +168,7 @@ Class | Method | HTTP request | Description
 *AppRoutesAPI* | [**DeleteAppRoute**](docs/AppRoutesAPI.md#deleteapproute) | **Delete** /app-routes/{id} | Delete app route
 *AppRoutesAPI* | [**DeleteAppRouteSetting**](docs/AppRoutesAPI.md#deleteapproutesetting) | **Delete** /app-routes/{id}/settings/{name} | Delete app route setting
 *AppRoutesAPI* | [**GetAppRoute**](docs/AppRoutesAPI.md#getapproute) | **Get** /app-routes/{id} | Get app route
+*AppRoutesAPI* | [**GetUptimeCheck**](docs/AppRoutesAPI.md#getuptimecheck) | **Get** /uptime-checks/{id} | Get an uptime check
 *AppRoutesAPI* | [**ListAppEnvironmentRouteSettings**](docs/AppRoutesAPI.md#listappenvironmentroutesettings) | **Get** /app-environments/route-settings/{id} | List app environment default route settings
 *AppRoutesAPI* | [**ListAppRouteSettings**](docs/AppRoutesAPI.md#listapproutesettings) | **Get** /app-routes/{id}/settings | List app route settings
 *AppRoutesAPI* | [**ListAppRoutes**](docs/AppRoutesAPI.md#listapproutes) | **Get** /app-routes | List app routes
@@ -994,6 +995,8 @@ Class | Method | HTTP request | Description
  - [UpdateTitleRequest](docs/UpdateTitleRequest.md)
  - [UpgradeIntegrationProviderRevisionInput](docs/UpgradeIntegrationProviderRevisionInput.md)
  - [UptimeCheck](docs/UptimeCheck.md)
+ - [UptimeCheckDetail](docs/UptimeCheckDetail.md)
+ - [UptimeCheckIncident](docs/UptimeCheckIncident.md)
  - [UptimeCheckOverview](docs/UptimeCheckOverview.md)
  - [User](docs/User.md)
  - [ValidateAppAccessHostnameInput](docs/ValidateAppAccessHostnameInput.md)
