@@ -13,11 +13,13 @@ Method | HTTP request | Description
 [**ListAppRouteSettings**](AppRoutesAPI.md#ListAppRouteSettings) | **Get** /app-routes/{id}/settings | List app route settings
 [**ListAppRoutes**](AppRoutesAPI.md#ListAppRoutes) | **Get** /app-routes | List app routes
 [**ListEffectiveAppRouteSettings**](AppRoutesAPI.md#ListEffectiveAppRouteSettings) | **Get** /app-routes/{id}/effective-settings | List effective app route settings
+[**ListUptimeChecks**](AppRoutesAPI.md#ListUptimeChecks) | **Get** /uptime-checks | List uptime checks
 [**ReplaceAppEnvironmentRouteSettings**](AppRoutesAPI.md#ReplaceAppEnvironmentRouteSettings) | **Put** /app-environments/route-settings/{id} | Replace app environment default route settings
 [**ReplaceAppRouteSettings**](AppRoutesAPI.md#ReplaceAppRouteSettings) | **Put** /app-routes/{id}/settings | Replace app route settings
 [**RetryAppRouteCertificate**](AppRoutesAPI.md#RetryAppRouteCertificate) | **Post** /app-routes/{id}/actions/retry-certificate | Retry app route certificate
 [**SetAppRouteSetting**](AppRoutesAPI.md#SetAppRouteSetting) | **Put** /app-routes/{id}/settings/{name} | Set app route setting
 [**UpdateAppRoute**](AppRoutesAPI.md#UpdateAppRoute) | **Put** /app-routes/{id} | Update app route
+[**UpdateAppRouteUptimeCheck**](AppRoutesAPI.md#UpdateAppRouteUptimeCheck) | **Put** /app-routes/{id}/uptime-check | Update the uptime check of a domain
 
 
 
@@ -642,6 +644,74 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListUptimeChecks
+
+> UptimeCheckOverview ListUptimeChecks(ctx).OrgId(orgId).ProjectIds(projectIds).Execute()
+
+List uptime checks
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/wodby/wodby-sdk-go/v4/pkg"
+)
+
+func main() {
+	orgId := int32(56) // int32 | Optional for API-key requests; defaults to the API key's organization. If provided, it must match the key's organization. (optional)
+	projectIds := "projectIds_example" // string | Comma-separated project ids (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AppRoutesAPI.ListUptimeChecks(context.Background()).OrgId(orgId).ProjectIds(projectIds).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AppRoutesAPI.ListUptimeChecks``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListUptimeChecks`: UptimeCheckOverview
+	fmt.Fprintf(os.Stdout, "Response from `AppRoutesAPI.ListUptimeChecks`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListUptimeChecksRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orgId** | **int32** | Optional for API-key requests; defaults to the API key&#39;s organization. If provided, it must match the key&#39;s organization. | 
+ **projectIds** | **string** | Comma-separated project ids | 
+
+### Return type
+
+[**UptimeCheckOverview**](UptimeCheckOverview.md)
+
+### Authorization
+
+[apiKeyHeader](../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ReplaceAppEnvironmentRouteSettings
 
 > []AppRouteSetting ReplaceAppEnvironmentRouteSettings(ctx, id).AppRouteSettingsInput(appRouteSettingsInput).Execute()
@@ -984,6 +1054,78 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **updateAppRouteInput** | [**UpdateAppRouteInput**](UpdateAppRouteInput.md) |  | 
+
+### Return type
+
+[**AppRoute**](AppRoute.md)
+
+### Authorization
+
+[apiKeyHeader](../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateAppRouteUptimeCheck
+
+> AppRoute UpdateAppRouteUptimeCheck(ctx, id).AppRouteUptimeCheckInput(appRouteUptimeCheckInput).Execute()
+
+Update the uptime check of a domain
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/wodby/wodby-sdk-go/v4/pkg"
+)
+
+func main() {
+	id := int32(56) // int32 | 
+	appRouteUptimeCheckInput := *openapiclient.NewAppRouteUptimeCheckInput() // AppRouteUptimeCheckInput | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AppRoutesAPI.UpdateAppRouteUptimeCheck(context.Background(), id).AppRouteUptimeCheckInput(appRouteUptimeCheckInput).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AppRoutesAPI.UpdateAppRouteUptimeCheck``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateAppRouteUptimeCheck`: AppRoute
+	fmt.Fprintf(os.Stdout, "Response from `AppRoutesAPI.UpdateAppRouteUptimeCheck`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAppRouteUptimeCheckRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **appRouteUptimeCheckInput** | [**AppRouteUptimeCheckInput**](AppRouteUptimeCheckInput.md) |  | 
 
 ### Return type
 

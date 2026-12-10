@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **AttachmentStatus** | **string** |  | 
 **AttachmentCheckedAt** | Pointer to **NullableTime** |  | [optional] 
 **AttachmentError** | Pointer to **NullableString** |  | [optional] 
+**UptimeCheck** | Pointer to [**NullableAppRouteUptimeCheck**](AppRouteUptimeCheck.md) | The uptime check of this route&#39;s domain, shared by all routes of the domain. Null when the domain can&#39;t be checked, which covers routes Wodby manages, wildcard domains and routes behind App Access. | [optional] 
 **Disabled** | **bool** |  | 
 **Main** | **bool** |  | 
 **Primary** | **bool** |  | 
@@ -399,6 +400,41 @@ HasAttachmentError returns a boolean if a field has been set.
 `func (o *AppRoute) UnsetAttachmentError()`
 
 UnsetAttachmentError ensures that no value is present for AttachmentError, not even an explicit nil
+### GetUptimeCheck
+
+`func (o *AppRoute) GetUptimeCheck() AppRouteUptimeCheck`
+
+GetUptimeCheck returns the UptimeCheck field if non-nil, zero value otherwise.
+
+### GetUptimeCheckOk
+
+`func (o *AppRoute) GetUptimeCheckOk() (*AppRouteUptimeCheck, bool)`
+
+GetUptimeCheckOk returns a tuple with the UptimeCheck field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUptimeCheck
+
+`func (o *AppRoute) SetUptimeCheck(v AppRouteUptimeCheck)`
+
+SetUptimeCheck sets UptimeCheck field to given value.
+
+### HasUptimeCheck
+
+`func (o *AppRoute) HasUptimeCheck() bool`
+
+HasUptimeCheck returns a boolean if a field has been set.
+
+### SetUptimeCheckNil
+
+`func (o *AppRoute) SetUptimeCheckNil(b bool)`
+
+ SetUptimeCheckNil sets the value for UptimeCheck to be an explicit nil
+
+### UnsetUptimeCheck
+`func (o *AppRoute) UnsetUptimeCheck()`
+
+UnsetUptimeCheck ensures that no value is present for UptimeCheck, not even an explicit nil
 ### GetDisabled
 
 `func (o *AppRoute) GetDisabled() bool`

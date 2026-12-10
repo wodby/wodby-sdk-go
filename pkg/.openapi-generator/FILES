@@ -94,6 +94,8 @@ docs/AppEnvironmentMigrationOperationResult.md
 docs/AppEnvironmentMigrationVolumeInput.md
 docs/AppEnvironmentPermissions.md
 docs/AppEnvironmentPreview.md
+docs/AppEnvironmentSecretStore.md
+docs/AppEnvironmentSecretStoreInput.md
 docs/AppEnvironmentSettings.md
 docs/AppEnvironmentSettingsInput.md
 docs/AppEnvironmentStackReconciliationInput.md
@@ -121,6 +123,8 @@ docs/AppRouteSettingName.md
 docs/AppRouteSettingSource.md
 docs/AppRouteSettingsInput.md
 docs/AppRouteTLSInput.md
+docs/AppRouteUptimeCheck.md
+docs/AppRouteUptimeCheckInput.md
 docs/AppRoutesAPI.md
 docs/AppService.md
 docs/AppServiceAnnotation.md
@@ -169,6 +173,7 @@ docs/AppServiceWorkspaceMount.md
 docs/AppServicesAPI.md
 docs/AppSettings.md
 docs/AppSettingsInput.md
+docs/AppStackAutoUpgradeRollout.md
 docs/AppVulnerabilityIgnore.md
 docs/AppVulnerabilityIgnoreInput.md
 docs/AppsAPI.md
@@ -399,6 +404,8 @@ docs/ResourcesInput.md
 docs/ScalabilityInput.md
 docs/ScaleClusterInput.md
 docs/SearchIntegrationsInput.md
+docs/SecretStoreRef.md
+docs/SecretStoreRefInput.md
 docs/Service.md
 docs/ServiceAutoBaseRevisionUpdateSettings.md
 docs/ServiceAutoBaseRevisionUpdateSettingsInput.md
@@ -529,6 +536,8 @@ docs/UpdateStackServiceTokenInput.md
 docs/UpdateStackTokenInput.md
 docs/UpdateTitleRequest.md
 docs/UpgradeIntegrationProviderRevisionInput.md
+docs/UptimeCheck.md
+docs/UptimeCheckOverview.md
 docs/User.md
 docs/UserAPI.md
 docs/ValidateAppAccessHostnameInput.md
@@ -599,6 +608,8 @@ model_app_environment_migration_operation_result.go
 model_app_environment_migration_volume_input.go
 model_app_environment_permissions.go
 model_app_environment_preview.go
+model_app_environment_secret_store.go
+model_app_environment_secret_store_input.go
 model_app_environment_settings.go
 model_app_environment_settings_input.go
 model_app_environment_stack_reconciliation_input.go
@@ -624,6 +635,8 @@ model_app_route_setting_name.go
 model_app_route_setting_source.go
 model_app_route_settings_input.go
 model_app_route_tls_input.go
+model_app_route_uptime_check.go
+model_app_route_uptime_check_input.go
 model_app_service.go
 model_app_service_annotation.go
 model_app_service_annotation_source.go
@@ -670,6 +683,7 @@ model_app_service_volume_storage_class_state.go
 model_app_service_workspace_mount.go
 model_app_settings.go
 model_app_settings_input.go
+model_app_stack_auto_upgrade_rollout.go
 model_app_vulnerability_ignore.go
 model_app_vulnerability_ignore_input.go
 model_automation_time_window.go
@@ -882,6 +896,8 @@ model_resources_input.go
 model_scalability_input.go
 model_scale_cluster_input.go
 model_search_integrations_input.go
+model_secret_store_ref.go
+model_secret_store_ref_input.go
 model_service.go
 model_service_auto_base_revision_update_settings.go
 model_service_auto_base_revision_update_settings_input.go
@@ -1005,6 +1021,8 @@ model_update_stack_service_token_input.go
 model_update_stack_token_input.go
 model_update_title_request.go
 model_upgrade_integration_provider_revision_input.go
+model_uptime_check.go
+model_uptime_check_overview.go
 model_url_response.go
 model_user.go
 model_validate_app_access_hostname_input.go

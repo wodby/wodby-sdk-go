@@ -47,6 +47,8 @@ type NewAppInput struct {
 	CiIntegrationId NullableInt32 `json:"ciIntegrationId,omitempty"`
 	// Omit or use null to inherit the organization default, use 0 for the built-in registry, or use an accessible registry integration ID. A project-owned integration must be shared with the app's project.
 	RegistryIntegrationId NullableInt32 `json:"registryIntegrationId,omitempty"`
+	// Omit, use null or 0 to keep all secrets in Wodby, or use an accessible secret store integration ID. A project-owned integration must be shared with the app's project.
+	SecretStoreIntegrationId NullableInt32 `json:"secretStoreIntegrationId,omitempty"`
 	// Defers the automatic initial build and deployment while preserving app environment initialization. Intended for automation that configures the environment before explicitly starting its first build.
 	DeferInitialDeployment *bool `json:"deferInitialDeployment,omitempty"`
 	Settings *AppEnvironmentSettingsInput `json:"settings,omitempty"`
@@ -610,6 +612,48 @@ func (o *NewAppInput) UnsetRegistryIntegrationId() {
 	o.RegistryIntegrationId.Unset()
 }
 
+// GetSecretStoreIntegrationId returns the SecretStoreIntegrationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NewAppInput) GetSecretStoreIntegrationId() int32 {
+	if o == nil || IsNil(o.SecretStoreIntegrationId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.SecretStoreIntegrationId.Get()
+}
+
+// GetSecretStoreIntegrationIdOk returns a tuple with the SecretStoreIntegrationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NewAppInput) GetSecretStoreIntegrationIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SecretStoreIntegrationId.Get(), o.SecretStoreIntegrationId.IsSet()
+}
+
+// HasSecretStoreIntegrationId returns a boolean if a field has been set.
+func (o *NewAppInput) HasSecretStoreIntegrationId() bool {
+	if o != nil && o.SecretStoreIntegrationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretStoreIntegrationId gets a reference to the given NullableInt32 and assigns it to the SecretStoreIntegrationId field.
+func (o *NewAppInput) SetSecretStoreIntegrationId(v int32) {
+	o.SecretStoreIntegrationId.Set(&v)
+}
+// SetSecretStoreIntegrationIdNil sets the value for SecretStoreIntegrationId to be an explicit nil
+func (o *NewAppInput) SetSecretStoreIntegrationIdNil() {
+	o.SecretStoreIntegrationId.Set(nil)
+}
+
+// UnsetSecretStoreIntegrationId ensures that no value is present for SecretStoreIntegrationId, not even an explicit nil
+func (o *NewAppInput) UnsetSecretStoreIntegrationId() {
+	o.SecretStoreIntegrationId.Unset()
+}
+
 // GetDeferInitialDeployment returns the DeferInitialDeployment field value if set, zero value otherwise.
 func (o *NewAppInput) GetDeferInitialDeployment() bool {
 	if o == nil || IsNil(o.DeferInitialDeployment) {
@@ -851,6 +895,9 @@ func (o NewAppInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.RegistryIntegrationId.IsSet() {
 		toSerialize["registryIntegrationId"] = o.RegistryIntegrationId.Get()
+	}
+	if o.SecretStoreIntegrationId.IsSet() {
+		toSerialize["secretStoreIntegrationId"] = o.SecretStoreIntegrationId.Get()
 	}
 	if !IsNil(o.DeferInitialDeployment) {
 		toSerialize["deferInitialDeployment"] = o.DeferInitialDeployment

@@ -36,6 +36,8 @@ type OrgCapabilities struct {
 	VulnerabilityScanning bool `json:"vulnerabilityScanning"`
 	// Whether the organization's plan includes pull request preview environments.
 	PreviewEnvironments bool `json:"previewEnvironments"`
+	// Whether the organization's plan includes uptime checks of custom domains.
+	UptimeChecks bool `json:"uptimeChecks"`
 }
 
 type _OrgCapabilities OrgCapabilities
@@ -44,7 +46,7 @@ type _OrgCapabilities OrgCapabilities
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrgCapabilities(customDomains bool, autoBackups bool, users bool, projects bool, cronSchedules bool, autoscale bool, appInstancePause bool, webShell bool, appAccess bool, orgSSO bool, wodbyCloud bool, vulnerabilityScanning bool, previewEnvironments bool) *OrgCapabilities {
+func NewOrgCapabilities(customDomains bool, autoBackups bool, users bool, projects bool, cronSchedules bool, autoscale bool, appInstancePause bool, webShell bool, appAccess bool, orgSSO bool, wodbyCloud bool, vulnerabilityScanning bool, previewEnvironments bool, uptimeChecks bool) *OrgCapabilities {
 	this := OrgCapabilities{}
 	this.CustomDomains = customDomains
 	this.AutoBackups = autoBackups
@@ -59,6 +61,7 @@ func NewOrgCapabilities(customDomains bool, autoBackups bool, users bool, projec
 	this.WodbyCloud = wodbyCloud
 	this.VulnerabilityScanning = vulnerabilityScanning
 	this.PreviewEnvironments = previewEnvironments
+	this.UptimeChecks = uptimeChecks
 	return &this
 }
 
@@ -382,6 +385,30 @@ func (o *OrgCapabilities) SetPreviewEnvironments(v bool) {
 	o.PreviewEnvironments = v
 }
 
+// GetUptimeChecks returns the UptimeChecks field value
+func (o *OrgCapabilities) GetUptimeChecks() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.UptimeChecks
+}
+
+// GetUptimeChecksOk returns a tuple with the UptimeChecks field value
+// and a boolean to check if the value has been set.
+func (o *OrgCapabilities) GetUptimeChecksOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.UptimeChecks, true
+}
+
+// SetUptimeChecks sets field value
+func (o *OrgCapabilities) SetUptimeChecks(v bool) {
+	o.UptimeChecks = v
+}
+
 func (o OrgCapabilities) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -405,6 +432,7 @@ func (o OrgCapabilities) ToMap() (map[string]interface{}, error) {
 	toSerialize["wodbyCloud"] = o.WodbyCloud
 	toSerialize["vulnerabilityScanning"] = o.VulnerabilityScanning
 	toSerialize["previewEnvironments"] = o.PreviewEnvironments
+	toSerialize["uptimeChecks"] = o.UptimeChecks
 	return toSerialize, nil
 }
 
@@ -426,6 +454,7 @@ func (o *OrgCapabilities) UnmarshalJSON(data []byte) (err error) {
 		"wodbyCloud",
 		"vulnerabilityScanning",
 		"previewEnvironments",
+		"uptimeChecks",
 	}
 
 	allProperties := make(map[string]interface{})

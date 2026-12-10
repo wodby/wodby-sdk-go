@@ -122,6 +122,7 @@ Class | Method | HTTP request | Description
 *AppEnvironmentsAPI* | [**GetAppEnvironmentByName**](docs/AppEnvironmentsAPI.md#getappenvironmentbyname) | **Get** /app-environments/by-name/{appName}/{environmentName} | Get app environment by name
 *AppEnvironmentsAPI* | [**GetAppEnvironmentCICDSettings**](docs/AppEnvironmentsAPI.md#getappenvironmentcicdsettings) | **Get** /app-environments/cicd-settings/{id} | Get app environment CI/CD settings
 *AppEnvironmentsAPI* | [**GetAppEnvironmentMigration**](docs/AppEnvironmentsAPI.md#getappenvironmentmigration) | **Get** /app-environment-migrations/{id} | Get app environment migration
+*AppEnvironmentsAPI* | [**GetAppEnvironmentSecretStore**](docs/AppEnvironmentsAPI.md#getappenvironmentsecretstore) | **Get** /app-environments/secret-store/{id} | Get app environment secret store
 *AppEnvironmentsAPI* | [**GetAppEnvironmentStackUpgradeChangelog**](docs/AppEnvironmentsAPI.md#getappenvironmentstackupgradechangelog) | **Get** /app-environment-stack-upgrade-changelogs/{id} | Preview app environment stack upgrade
 *AppEnvironmentsAPI* | [**GetWorkspaceConnection**](docs/AppEnvironmentsAPI.md#getworkspaceconnection) | **Get** /workspaces/{id}/connection | Get workspace SSH connection
 *AppEnvironmentsAPI* | [**GetWorkspaceGitDiff**](docs/AppEnvironmentsAPI.md#getworkspacegitdiff) | **Get** /workspaces/{id}/git-diff | Get workspace file diff
@@ -147,6 +148,7 @@ Class | Method | HTTP request | Description
 *AppEnvironmentsAPI* | [**UpdateAppEnvironment**](docs/AppEnvironmentsAPI.md#updateappenvironment) | **Put** /app-environments/{id} | Update app environment
 *AppEnvironmentsAPI* | [**UpdateAppEnvironmentCICDSettings**](docs/AppEnvironmentsAPI.md#updateappenvironmentcicdsettings) | **Put** /app-environments/cicd-settings/{id} | Update app environment CI/CD settings
 *AppEnvironmentsAPI* | [**UpdateAppEnvironmentMaintenanceMode**](docs/AppEnvironmentsAPI.md#updateappenvironmentmaintenancemode) | **Put** /app-environments/{id}/actions/maintenance-mode | Update app environment maintenance mode
+*AppEnvironmentsAPI* | [**UpdateAppEnvironmentSecretStore**](docs/AppEnvironmentsAPI.md#updateappenvironmentsecretstore) | **Put** /app-environments/secret-store/{id} | Update app environment secret store
 *AppEnvironmentsAPI* | [**UpdateAppEnvironmentSettings**](docs/AppEnvironmentsAPI.md#updateappenvironmentsettings) | **Put** /app-environments/settings/{id} | Update app environment settings
 *AppEnvironmentsAPI* | [**UpgradeAppEnvironmentStack**](docs/AppEnvironmentsAPI.md#upgradeappenvironmentstack) | **Post** /app-environments/{id}/actions/upgrade-stack | Upgrade app environment stack
 *AppEnvironmentsAPI* | [**WorkspaceEligibility**](docs/AppEnvironmentsAPI.md#workspaceeligibility) | **Post** /workspace-eligibility | Check workspace service eligibility
@@ -170,11 +172,13 @@ Class | Method | HTTP request | Description
 *AppRoutesAPI* | [**ListAppRouteSettings**](docs/AppRoutesAPI.md#listapproutesettings) | **Get** /app-routes/{id}/settings | List app route settings
 *AppRoutesAPI* | [**ListAppRoutes**](docs/AppRoutesAPI.md#listapproutes) | **Get** /app-routes | List app routes
 *AppRoutesAPI* | [**ListEffectiveAppRouteSettings**](docs/AppRoutesAPI.md#listeffectiveapproutesettings) | **Get** /app-routes/{id}/effective-settings | List effective app route settings
+*AppRoutesAPI* | [**ListUptimeChecks**](docs/AppRoutesAPI.md#listuptimechecks) | **Get** /uptime-checks | List uptime checks
 *AppRoutesAPI* | [**ReplaceAppEnvironmentRouteSettings**](docs/AppRoutesAPI.md#replaceappenvironmentroutesettings) | **Put** /app-environments/route-settings/{id} | Replace app environment default route settings
 *AppRoutesAPI* | [**ReplaceAppRouteSettings**](docs/AppRoutesAPI.md#replaceapproutesettings) | **Put** /app-routes/{id}/settings | Replace app route settings
 *AppRoutesAPI* | [**RetryAppRouteCertificate**](docs/AppRoutesAPI.md#retryapproutecertificate) | **Post** /app-routes/{id}/actions/retry-certificate | Retry app route certificate
 *AppRoutesAPI* | [**SetAppRouteSetting**](docs/AppRoutesAPI.md#setapproutesetting) | **Put** /app-routes/{id}/settings/{name} | Set app route setting
 *AppRoutesAPI* | [**UpdateAppRoute**](docs/AppRoutesAPI.md#updateapproute) | **Put** /app-routes/{id} | Update app route
+*AppRoutesAPI* | [**UpdateAppRouteUptimeCheck**](docs/AppRoutesAPI.md#updateapprouteuptimecheck) | **Put** /app-routes/{id}/uptime-check | Update the uptime check of a domain
 *AppServicesAPI* | [**AddAppServiceVolume**](docs/AppServicesAPI.md#addappservicevolume) | **Post** /app-services/{id}/volumes | Add an optional app service volume
 *AppServicesAPI* | [**CreateAppServiceAnnotation**](docs/AppServicesAPI.md#createappserviceannotation) | **Post** /app-services/{id}/annotations | Create app service annotation
 *AppServicesAPI* | [**CreateAppServiceCronSchedule**](docs/AppServicesAPI.md#createappservicecronschedule) | **Post** /app-services/{id}/cron-schedules | Create app service cron schedule
@@ -575,6 +579,8 @@ Class | Method | HTTP request | Description
  - [AppEnvironmentMigrationVolumeInput](docs/AppEnvironmentMigrationVolumeInput.md)
  - [AppEnvironmentPermissions](docs/AppEnvironmentPermissions.md)
  - [AppEnvironmentPreview](docs/AppEnvironmentPreview.md)
+ - [AppEnvironmentSecretStore](docs/AppEnvironmentSecretStore.md)
+ - [AppEnvironmentSecretStoreInput](docs/AppEnvironmentSecretStoreInput.md)
  - [AppEnvironmentSettings](docs/AppEnvironmentSettings.md)
  - [AppEnvironmentSettingsInput](docs/AppEnvironmentSettingsInput.md)
  - [AppEnvironmentStackReconciliationInput](docs/AppEnvironmentStackReconciliationInput.md)
@@ -600,6 +606,8 @@ Class | Method | HTTP request | Description
  - [AppRouteSettingSource](docs/AppRouteSettingSource.md)
  - [AppRouteSettingsInput](docs/AppRouteSettingsInput.md)
  - [AppRouteTLSInput](docs/AppRouteTLSInput.md)
+ - [AppRouteUptimeCheck](docs/AppRouteUptimeCheck.md)
+ - [AppRouteUptimeCheckInput](docs/AppRouteUptimeCheckInput.md)
  - [AppService](docs/AppService.md)
  - [AppServiceAnnotation](docs/AppServiceAnnotation.md)
  - [AppServiceAnnotationSource](docs/AppServiceAnnotationSource.md)
@@ -646,6 +654,7 @@ Class | Method | HTTP request | Description
  - [AppServiceWorkspaceMount](docs/AppServiceWorkspaceMount.md)
  - [AppSettings](docs/AppSettings.md)
  - [AppSettingsInput](docs/AppSettingsInput.md)
+ - [AppStackAutoUpgradeRollout](docs/AppStackAutoUpgradeRollout.md)
  - [AppVulnerabilityIgnore](docs/AppVulnerabilityIgnore.md)
  - [AppVulnerabilityIgnoreInput](docs/AppVulnerabilityIgnoreInput.md)
  - [AutomationTimeWindow](docs/AutomationTimeWindow.md)
@@ -858,6 +867,8 @@ Class | Method | HTTP request | Description
  - [ScalabilityInput](docs/ScalabilityInput.md)
  - [ScaleClusterInput](docs/ScaleClusterInput.md)
  - [SearchIntegrationsInput](docs/SearchIntegrationsInput.md)
+ - [SecretStoreRef](docs/SecretStoreRef.md)
+ - [SecretStoreRefInput](docs/SecretStoreRefInput.md)
  - [Service](docs/Service.md)
  - [ServiceAutoBaseRevisionUpdateSettings](docs/ServiceAutoBaseRevisionUpdateSettings.md)
  - [ServiceAutoBaseRevisionUpdateSettingsInput](docs/ServiceAutoBaseRevisionUpdateSettingsInput.md)
@@ -982,6 +993,8 @@ Class | Method | HTTP request | Description
  - [UpdateStackTokenInput](docs/UpdateStackTokenInput.md)
  - [UpdateTitleRequest](docs/UpdateTitleRequest.md)
  - [UpgradeIntegrationProviderRevisionInput](docs/UpgradeIntegrationProviderRevisionInput.md)
+ - [UptimeCheck](docs/UptimeCheck.md)
+ - [UptimeCheckOverview](docs/UptimeCheckOverview.md)
  - [User](docs/User.md)
  - [ValidateAppAccessHostnameInput](docs/ValidateAppAccessHostnameInput.md)
  - [ValidationResult](docs/ValidationResult.md)

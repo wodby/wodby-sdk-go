@@ -301,7 +301,7 @@ import (
 
 func main() {
 	id := int32(56) // int32 | 
-	newAppServiceEnvVarInput := *openapiclient.NewNewAppServiceEnvVarInput("Name_example", "Value_example", false) // NewAppServiceEnvVarInput | 
+	newAppServiceEnvVarInput := *openapiclient.NewNewAppServiceEnvVarInput("Name_example", false) // NewAppServiceEnvVarInput | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

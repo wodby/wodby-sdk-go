@@ -7,6 +7,9 @@ Name | Type | Description | Notes
 **Enabled** | **bool** |  | 
 **UpgradeSettings** | Pointer to [**AppEnvironmentStackUpgradeSettingsInput**](AppEnvironmentStackUpgradeSettingsInput.md) |  | [optional] 
 **TimeWindow** | Pointer to [**AutomationTimeWindowInput**](AutomationTimeWindowInput.md) |  | [optional] 
+**Rollout** | Pointer to [**AppStackAutoUpgradeRollout**](AppStackAutoUpgradeRollout.md) |  | [optional] 
+**MaxDeferralDays** | Pointer to **int32** | Omitted keeps the current value, 7 by default. | [optional] 
+**Rebuild** | Pointer to **bool** | Omitted keeps the current choice, true by default. | [optional] 
 
 ## Methods
 
@@ -96,6 +99,81 @@ SetTimeWindow sets TimeWindow field to given value.
 `func (o *AppEnvironmentAutoStackUpgradeSettingsInput) HasTimeWindow() bool`
 
 HasTimeWindow returns a boolean if a field has been set.
+
+### GetRollout
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRollout() AppStackAutoUpgradeRollout`
+
+GetRollout returns the Rollout field if non-nil, zero value otherwise.
+
+### GetRolloutOk
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRolloutOk() (*AppStackAutoUpgradeRollout, bool)`
+
+GetRolloutOk returns a tuple with the Rollout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRollout
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) SetRollout(v AppStackAutoUpgradeRollout)`
+
+SetRollout sets Rollout field to given value.
+
+### HasRollout
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) HasRollout() bool`
+
+HasRollout returns a boolean if a field has been set.
+
+### GetMaxDeferralDays
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetMaxDeferralDays() int32`
+
+GetMaxDeferralDays returns the MaxDeferralDays field if non-nil, zero value otherwise.
+
+### GetMaxDeferralDaysOk
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetMaxDeferralDaysOk() (*int32, bool)`
+
+GetMaxDeferralDaysOk returns a tuple with the MaxDeferralDays field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxDeferralDays
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) SetMaxDeferralDays(v int32)`
+
+SetMaxDeferralDays sets MaxDeferralDays field to given value.
+
+### HasMaxDeferralDays
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) HasMaxDeferralDays() bool`
+
+HasMaxDeferralDays returns a boolean if a field has been set.
+
+### GetRebuild
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRebuild() bool`
+
+GetRebuild returns the Rebuild field if non-nil, zero value otherwise.
+
+### GetRebuildOk
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRebuildOk() (*bool, bool)`
+
+GetRebuildOk returns a tuple with the Rebuild field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRebuild
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) SetRebuild(v bool)`
+
+SetRebuild sets Rebuild field to given value.
+
+### HasRebuild
+
+`func (o *AppEnvironmentAutoStackUpgradeSettingsInput) HasRebuild() bool`
+
+HasRebuild returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

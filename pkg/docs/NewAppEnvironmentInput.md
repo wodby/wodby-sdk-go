@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **ClusterId** | Pointer to **NullableInt32** |  | [optional] 
 **CiIntegrationId** | Pointer to **NullableInt32** |  | [optional] 
 **RegistryIntegrationId** | Pointer to **NullableInt32** |  | [optional] 
+**SecretStoreIntegrationId** | Pointer to **NullableInt32** |  | [optional] 
 **DeferInitialDeployment** | Pointer to **bool** |  | [optional] [default to false]
 **Settings** | Pointer to [**AppEnvironmentSettingsInput**](AppEnvironmentSettingsInput.md) |  | [optional] 
 **Access** | Pointer to [**NewAppEnvironmentAccessInput**](NewAppEnvironmentAccessInput.md) |  | [optional] 
@@ -378,6 +379,41 @@ HasRegistryIntegrationId returns a boolean if a field has been set.
 `func (o *NewAppEnvironmentInput) UnsetRegistryIntegrationId()`
 
 UnsetRegistryIntegrationId ensures that no value is present for RegistryIntegrationId, not even an explicit nil
+### GetSecretStoreIntegrationId
+
+`func (o *NewAppEnvironmentInput) GetSecretStoreIntegrationId() int32`
+
+GetSecretStoreIntegrationId returns the SecretStoreIntegrationId field if non-nil, zero value otherwise.
+
+### GetSecretStoreIntegrationIdOk
+
+`func (o *NewAppEnvironmentInput) GetSecretStoreIntegrationIdOk() (*int32, bool)`
+
+GetSecretStoreIntegrationIdOk returns a tuple with the SecretStoreIntegrationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretStoreIntegrationId
+
+`func (o *NewAppEnvironmentInput) SetSecretStoreIntegrationId(v int32)`
+
+SetSecretStoreIntegrationId sets SecretStoreIntegrationId field to given value.
+
+### HasSecretStoreIntegrationId
+
+`func (o *NewAppEnvironmentInput) HasSecretStoreIntegrationId() bool`
+
+HasSecretStoreIntegrationId returns a boolean if a field has been set.
+
+### SetSecretStoreIntegrationIdNil
+
+`func (o *NewAppEnvironmentInput) SetSecretStoreIntegrationIdNil(b bool)`
+
+ SetSecretStoreIntegrationIdNil sets the value for SecretStoreIntegrationId to be an explicit nil
+
+### UnsetSecretStoreIntegrationId
+`func (o *NewAppEnvironmentInput) UnsetSecretStoreIntegrationId()`
+
+UnsetSecretStoreIntegrationId ensures that no value is present for SecretStoreIntegrationId, not even an explicit nil
 ### GetDeferInitialDeployment
 
 `func (o *NewAppEnvironmentInput) GetDeferInitialDeployment() bool`

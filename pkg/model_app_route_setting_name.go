@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// AppRouteSettingName the model 'AppRouteSettingName'
+// AppRouteSettingName ORIGIN_ACCESS is any (default) or cloudflare. It applies to the whole domain, so every path must use the same value. cloudflare makes the domain accept HTTPS only from Cloudflare with Authenticated Origin Pulls and requires HTTPS_REDIRECT true.
 type AppRouteSettingName string
 
 // List of AppRouteSettingName
@@ -30,6 +30,7 @@ const (
 	BACKEND_REQUEST_TIMEOUT AppRouteSettingName = "BACKEND_REQUEST_TIMEOUT"
 	RATE_LIMIT_PER_IP AppRouteSettingName = "RATE_LIMIT_PER_IP"
 	RATE_LIMIT_TOTAL AppRouteSettingName = "RATE_LIMIT_TOTAL"
+	ORIGIN_ACCESS AppRouteSettingName = "ORIGIN_ACCESS"
 )
 
 // All allowed values of AppRouteSettingName enum
@@ -44,6 +45,7 @@ var AllowedAppRouteSettingNameEnumValues = []AppRouteSettingName{
 	"BACKEND_REQUEST_TIMEOUT",
 	"RATE_LIMIT_PER_IP",
 	"RATE_LIMIT_TOTAL",
+	"ORIGIN_ACCESS",
 }
 
 func (v *AppRouteSettingName) UnmarshalJSON(src []byte) error {

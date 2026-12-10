@@ -35,6 +35,8 @@ type AppRoute struct {
 	AttachmentStatus string `json:"attachmentStatus"`
 	AttachmentCheckedAt NullableTime `json:"attachmentCheckedAt,omitempty"`
 	AttachmentError NullableString `json:"attachmentError,omitempty"`
+	// The uptime check of this route's domain, shared by all routes of the domain. Null when the domain can't be checked, which covers routes Wodby manages, wildcard domains and routes behind App Access.
+	UptimeCheck NullableAppRouteUptimeCheck `json:"uptimeCheck,omitempty"`
 	Disabled bool `json:"disabled"`
 	Main bool `json:"main"`
 	Primary bool `json:"primary"`
@@ -506,6 +508,48 @@ func (o *AppRoute) UnsetAttachmentError() {
 	o.AttachmentError.Unset()
 }
 
+// GetUptimeCheck returns the UptimeCheck field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AppRoute) GetUptimeCheck() AppRouteUptimeCheck {
+	if o == nil || IsNil(o.UptimeCheck.Get()) {
+		var ret AppRouteUptimeCheck
+		return ret
+	}
+	return *o.UptimeCheck.Get()
+}
+
+// GetUptimeCheckOk returns a tuple with the UptimeCheck field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AppRoute) GetUptimeCheckOk() (*AppRouteUptimeCheck, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UptimeCheck.Get(), o.UptimeCheck.IsSet()
+}
+
+// HasUptimeCheck returns a boolean if a field has been set.
+func (o *AppRoute) HasUptimeCheck() bool {
+	if o != nil && o.UptimeCheck.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUptimeCheck gets a reference to the given NullableAppRouteUptimeCheck and assigns it to the UptimeCheck field.
+func (o *AppRoute) SetUptimeCheck(v AppRouteUptimeCheck) {
+	o.UptimeCheck.Set(&v)
+}
+// SetUptimeCheckNil sets the value for UptimeCheck to be an explicit nil
+func (o *AppRoute) SetUptimeCheckNil() {
+	o.UptimeCheck.Set(nil)
+}
+
+// UnsetUptimeCheck ensures that no value is present for UptimeCheck, not even an explicit nil
+func (o *AppRoute) UnsetUptimeCheck() {
+	o.UptimeCheck.Unset()
+}
+
 // GetDisabled returns the Disabled field value
 func (o *AppRoute) GetDisabled() bool {
 	if o == nil {
@@ -864,6 +908,9 @@ func (o AppRoute) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AttachmentError.IsSet() {
 		toSerialize["attachmentError"] = o.AttachmentError.Get()
+	}
+	if o.UptimeCheck.IsSet() {
+		toSerialize["uptimeCheck"] = o.UptimeCheck.Get()
 	}
 	toSerialize["disabled"] = o.Disabled
 	toSerialize["main"] = o.Main

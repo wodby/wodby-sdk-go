@@ -17,12 +17,13 @@ Name | Type | Description | Notes
 **WodbyCloud** | **bool** |  | 
 **VulnerabilityScanning** | **bool** | Whether the organization&#39;s plan includes vulnerability scanning of deployed builds. | 
 **PreviewEnvironments** | **bool** | Whether the organization&#39;s plan includes pull request preview environments. | 
+**UptimeChecks** | **bool** | Whether the organization&#39;s plan includes uptime checks of custom domains. | 
 
 ## Methods
 
 ### NewOrgCapabilities
 
-`func NewOrgCapabilities(customDomains bool, autoBackups bool, users bool, projects bool, cronSchedules bool, autoscale bool, appInstancePause bool, webShell bool, appAccess bool, orgSSO bool, wodbyCloud bool, vulnerabilityScanning bool, previewEnvironments bool, ) *OrgCapabilities`
+`func NewOrgCapabilities(customDomains bool, autoBackups bool, users bool, projects bool, cronSchedules bool, autoscale bool, appInstancePause bool, webShell bool, appAccess bool, orgSSO bool, wodbyCloud bool, vulnerabilityScanning bool, previewEnvironments bool, uptimeChecks bool, ) *OrgCapabilities`
 
 NewOrgCapabilities instantiates a new OrgCapabilities object
 This constructor will assign default values to properties that have it defined,
@@ -295,6 +296,26 @@ and a boolean to check if the value has been set.
 `func (o *OrgCapabilities) SetPreviewEnvironments(v bool)`
 
 SetPreviewEnvironments sets PreviewEnvironments field to given value.
+
+
+### GetUptimeChecks
+
+`func (o *OrgCapabilities) GetUptimeChecks() bool`
+
+GetUptimeChecks returns the UptimeChecks field if non-nil, zero value otherwise.
+
+### GetUptimeChecksOk
+
+`func (o *OrgCapabilities) GetUptimeChecksOk() (*bool, bool)`
+
+GetUptimeChecksOk returns a tuple with the UptimeChecks field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUptimeChecks
+
+`func (o *OrgCapabilities) SetUptimeChecks(v bool)`
+
+SetUptimeChecks sets UptimeChecks field to given value.
 
 
 

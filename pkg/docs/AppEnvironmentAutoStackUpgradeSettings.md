@@ -7,12 +7,15 @@ Name | Type | Description | Notes
 **Enabled** | **bool** |  | 
 **UpgradeSettings** | Pointer to [**AppEnvironmentStackUpgradeSettings**](AppEnvironmentStackUpgradeSettings.md) |  | [optional] 
 **TimeWindow** | Pointer to [**AutomationTimeWindow**](AutomationTimeWindow.md) |  | [optional] 
+**Rollout** | [**AppStackAutoUpgradeRollout**](AppStackAutoUpgradeRollout.md) |  | 
+**MaxDeferralDays** | **int32** | With the next_deployment rollout, how many days changes may wait for a deployment before the upgrade window deploys them. | 
+**Rebuild** | **bool** | Whether services whose build inputs changed are built before they are deployed. When false, they keep their last deployed image until their next build, unless the upgrade moved them to another runtime version. | 
 
 ## Methods
 
 ### NewAppEnvironmentAutoStackUpgradeSettings
 
-`func NewAppEnvironmentAutoStackUpgradeSettings(enabled bool, ) *AppEnvironmentAutoStackUpgradeSettings`
+`func NewAppEnvironmentAutoStackUpgradeSettings(enabled bool, rollout AppStackAutoUpgradeRollout, maxDeferralDays int32, rebuild bool, ) *AppEnvironmentAutoStackUpgradeSettings`
 
 NewAppEnvironmentAutoStackUpgradeSettings instantiates a new AppEnvironmentAutoStackUpgradeSettings object
 This constructor will assign default values to properties that have it defined,
@@ -96,6 +99,66 @@ SetTimeWindow sets TimeWindow field to given value.
 `func (o *AppEnvironmentAutoStackUpgradeSettings) HasTimeWindow() bool`
 
 HasTimeWindow returns a boolean if a field has been set.
+
+### GetRollout
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) GetRollout() AppStackAutoUpgradeRollout`
+
+GetRollout returns the Rollout field if non-nil, zero value otherwise.
+
+### GetRolloutOk
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) GetRolloutOk() (*AppStackAutoUpgradeRollout, bool)`
+
+GetRolloutOk returns a tuple with the Rollout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRollout
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) SetRollout(v AppStackAutoUpgradeRollout)`
+
+SetRollout sets Rollout field to given value.
+
+
+### GetMaxDeferralDays
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) GetMaxDeferralDays() int32`
+
+GetMaxDeferralDays returns the MaxDeferralDays field if non-nil, zero value otherwise.
+
+### GetMaxDeferralDaysOk
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) GetMaxDeferralDaysOk() (*int32, bool)`
+
+GetMaxDeferralDaysOk returns a tuple with the MaxDeferralDays field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxDeferralDays
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) SetMaxDeferralDays(v int32)`
+
+SetMaxDeferralDays sets MaxDeferralDays field to given value.
+
+
+### GetRebuild
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) GetRebuild() bool`
+
+GetRebuild returns the Rebuild field if non-nil, zero value otherwise.
+
+### GetRebuildOk
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) GetRebuildOk() (*bool, bool)`
+
+GetRebuildOk returns a tuple with the Rebuild field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRebuild
+
+`func (o *AppEnvironmentAutoStackUpgradeSettings) SetRebuild(v bool)`
+
+SetRebuild sets Rebuild field to given value.
+
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

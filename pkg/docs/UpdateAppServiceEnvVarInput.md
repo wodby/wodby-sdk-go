@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Secret** | **bool** |  | 
 **Runtime** | Pointer to **NullableBool** |  | [optional] 
 **Build** | Pointer to **NullableBool** |  | [optional] 
+**SecretStoreRef** | Pointer to [**NullableSecretStoreRefInput**](SecretStoreRefInput.md) |  | [optional] 
 
 ## Methods
 
@@ -153,6 +154,41 @@ HasBuild returns a boolean if a field has been set.
 `func (o *UpdateAppServiceEnvVarInput) UnsetBuild()`
 
 UnsetBuild ensures that no value is present for Build, not even an explicit nil
+### GetSecretStoreRef
+
+`func (o *UpdateAppServiceEnvVarInput) GetSecretStoreRef() SecretStoreRefInput`
+
+GetSecretStoreRef returns the SecretStoreRef field if non-nil, zero value otherwise.
+
+### GetSecretStoreRefOk
+
+`func (o *UpdateAppServiceEnvVarInput) GetSecretStoreRefOk() (*SecretStoreRefInput, bool)`
+
+GetSecretStoreRefOk returns a tuple with the SecretStoreRef field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretStoreRef
+
+`func (o *UpdateAppServiceEnvVarInput) SetSecretStoreRef(v SecretStoreRefInput)`
+
+SetSecretStoreRef sets SecretStoreRef field to given value.
+
+### HasSecretStoreRef
+
+`func (o *UpdateAppServiceEnvVarInput) HasSecretStoreRef() bool`
+
+HasSecretStoreRef returns a boolean if a field has been set.
+
+### SetSecretStoreRefNil
+
+`func (o *UpdateAppServiceEnvVarInput) SetSecretStoreRefNil(b bool)`
+
+ SetSecretStoreRefNil sets the value for SecretStoreRef to be an explicit nil
+
+### UnsetSecretStoreRef
+`func (o *UpdateAppServiceEnvVarInput) UnsetSecretStoreRef()`
+
+UnsetSecretStoreRef ensures that no value is present for SecretStoreRef, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

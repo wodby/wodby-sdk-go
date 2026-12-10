@@ -24,6 +24,11 @@ type AppEnvironmentAutoStackUpgradeSettingsInput struct {
 	Enabled bool `json:"enabled"`
 	UpgradeSettings *AppEnvironmentStackUpgradeSettingsInput `json:"upgradeSettings,omitempty"`
 	TimeWindow *AutomationTimeWindowInput `json:"timeWindow,omitempty"`
+	Rollout *AppStackAutoUpgradeRollout `json:"rollout,omitempty"`
+	// Omitted keeps the current value, 7 by default.
+	MaxDeferralDays *int32 `json:"maxDeferralDays,omitempty"`
+	// Omitted keeps the current choice, true by default.
+	Rebuild *bool `json:"rebuild,omitempty"`
 }
 
 type _AppEnvironmentAutoStackUpgradeSettingsInput AppEnvironmentAutoStackUpgradeSettingsInput
@@ -134,6 +139,102 @@ func (o *AppEnvironmentAutoStackUpgradeSettingsInput) SetTimeWindow(v Automation
 	o.TimeWindow = &v
 }
 
+// GetRollout returns the Rollout field value if set, zero value otherwise.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRollout() AppStackAutoUpgradeRollout {
+	if o == nil || IsNil(o.Rollout) {
+		var ret AppStackAutoUpgradeRollout
+		return ret
+	}
+	return *o.Rollout
+}
+
+// GetRolloutOk returns a tuple with the Rollout field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRolloutOk() (*AppStackAutoUpgradeRollout, bool) {
+	if o == nil || IsNil(o.Rollout) {
+		return nil, false
+	}
+	return o.Rollout, true
+}
+
+// HasRollout returns a boolean if a field has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) HasRollout() bool {
+	if o != nil && !IsNil(o.Rollout) {
+		return true
+	}
+
+	return false
+}
+
+// SetRollout gets a reference to the given AppStackAutoUpgradeRollout and assigns it to the Rollout field.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) SetRollout(v AppStackAutoUpgradeRollout) {
+	o.Rollout = &v
+}
+
+// GetMaxDeferralDays returns the MaxDeferralDays field value if set, zero value otherwise.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetMaxDeferralDays() int32 {
+	if o == nil || IsNil(o.MaxDeferralDays) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxDeferralDays
+}
+
+// GetMaxDeferralDaysOk returns a tuple with the MaxDeferralDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetMaxDeferralDaysOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxDeferralDays) {
+		return nil, false
+	}
+	return o.MaxDeferralDays, true
+}
+
+// HasMaxDeferralDays returns a boolean if a field has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) HasMaxDeferralDays() bool {
+	if o != nil && !IsNil(o.MaxDeferralDays) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxDeferralDays gets a reference to the given int32 and assigns it to the MaxDeferralDays field.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) SetMaxDeferralDays(v int32) {
+	o.MaxDeferralDays = &v
+}
+
+// GetRebuild returns the Rebuild field value if set, zero value otherwise.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRebuild() bool {
+	if o == nil || IsNil(o.Rebuild) {
+		var ret bool
+		return ret
+	}
+	return *o.Rebuild
+}
+
+// GetRebuildOk returns a tuple with the Rebuild field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) GetRebuildOk() (*bool, bool) {
+	if o == nil || IsNil(o.Rebuild) {
+		return nil, false
+	}
+	return o.Rebuild, true
+}
+
+// HasRebuild returns a boolean if a field has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) HasRebuild() bool {
+	if o != nil && !IsNil(o.Rebuild) {
+		return true
+	}
+
+	return false
+}
+
+// SetRebuild gets a reference to the given bool and assigns it to the Rebuild field.
+func (o *AppEnvironmentAutoStackUpgradeSettingsInput) SetRebuild(v bool) {
+	o.Rebuild = &v
+}
+
 func (o AppEnvironmentAutoStackUpgradeSettingsInput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -150,6 +251,15 @@ func (o AppEnvironmentAutoStackUpgradeSettingsInput) ToMap() (map[string]interfa
 	}
 	if !IsNil(o.TimeWindow) {
 		toSerialize["timeWindow"] = o.TimeWindow
+	}
+	if !IsNil(o.Rollout) {
+		toSerialize["rollout"] = o.Rollout
+	}
+	if !IsNil(o.MaxDeferralDays) {
+		toSerialize["maxDeferralDays"] = o.MaxDeferralDays
+	}
+	if !IsNil(o.Rebuild) {
+		toSerialize["rebuild"] = o.Rebuild
 	}
 	return toSerialize, nil
 }

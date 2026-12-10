@@ -52,6 +52,8 @@ type AppEnvironment struct {
 	MaintenanceModeActive bool `json:"maintenanceModeActive"`
 	ConfigurationReady bool `json:"configurationReady"`
 	ConfigurationIssues []AppServiceConfigurationIssue `json:"configurationIssues"`
+	// When the upgrade window deploys stack upgrade changes that still wait under the next_deployment rollout. Absent when nothing waits.
+	StackRolloutDeadline *time.Time `json:"stackRolloutDeadline,omitempty"`
 	Settings *AppEnvironmentSettings `json:"settings,omitempty"`
 	Preview NullableAppEnvironmentPreview `json:"preview,omitempty"`
 	Permissions *AppEnvironmentPermissions `json:"permissions,omitempty"`
@@ -853,6 +855,38 @@ func (o *AppEnvironment) SetConfigurationIssues(v []AppServiceConfigurationIssue
 	o.ConfigurationIssues = v
 }
 
+// GetStackRolloutDeadline returns the StackRolloutDeadline field value if set, zero value otherwise.
+func (o *AppEnvironment) GetStackRolloutDeadline() time.Time {
+	if o == nil || IsNil(o.StackRolloutDeadline) {
+		var ret time.Time
+		return ret
+	}
+	return *o.StackRolloutDeadline
+}
+
+// GetStackRolloutDeadlineOk returns a tuple with the StackRolloutDeadline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AppEnvironment) GetStackRolloutDeadlineOk() (*time.Time, bool) {
+	if o == nil || IsNil(o.StackRolloutDeadline) {
+		return nil, false
+	}
+	return o.StackRolloutDeadline, true
+}
+
+// HasStackRolloutDeadline returns a boolean if a field has been set.
+func (o *AppEnvironment) HasStackRolloutDeadline() bool {
+	if o != nil && !IsNil(o.StackRolloutDeadline) {
+		return true
+	}
+
+	return false
+}
+
+// SetStackRolloutDeadline gets a reference to the given time.Time and assigns it to the StackRolloutDeadline field.
+func (o *AppEnvironment) SetStackRolloutDeadline(v time.Time) {
+	o.StackRolloutDeadline = &v
+}
+
 // GetSettings returns the Settings field value if set, zero value otherwise.
 func (o *AppEnvironment) GetSettings() AppEnvironmentSettings {
 	if o == nil || IsNil(o.Settings) {
@@ -1079,6 +1113,9 @@ func (o AppEnvironment) ToMap() (map[string]interface{}, error) {
 	toSerialize["maintenanceModeActive"] = o.MaintenanceModeActive
 	toSerialize["configurationReady"] = o.ConfigurationReady
 	toSerialize["configurationIssues"] = o.ConfigurationIssues
+	if !IsNil(o.StackRolloutDeadline) {
+		toSerialize["stackRolloutDeadline"] = o.StackRolloutDeadline
+	}
 	if !IsNil(o.Settings) {
 		toSerialize["settings"] = o.Settings
 	}

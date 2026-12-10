@@ -19,12 +19,13 @@ import (
 // checks if the UpdateAppServiceEnvVarInput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UpdateAppServiceEnvVarInput{}
 
-// UpdateAppServiceEnvVarInput struct for UpdateAppServiceEnvVarInput
+// UpdateAppServiceEnvVarInput Pass value to give the variable its own value, or secretStoreRef to make it read from the app environment's secret store, not both.
 type UpdateAppServiceEnvVarInput struct {
 	Value NullableString `json:"value,omitempty"`
 	Secret bool `json:"secret"`
 	Runtime NullableBool `json:"runtime,omitempty"`
 	Build NullableBool `json:"build,omitempty"`
+	SecretStoreRef NullableSecretStoreRefInput `json:"secretStoreRef,omitempty"`
 }
 
 type _UpdateAppServiceEnvVarInput UpdateAppServiceEnvVarInput
@@ -197,6 +198,48 @@ func (o *UpdateAppServiceEnvVarInput) UnsetBuild() {
 	o.Build.Unset()
 }
 
+// GetSecretStoreRef returns the SecretStoreRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateAppServiceEnvVarInput) GetSecretStoreRef() SecretStoreRefInput {
+	if o == nil || IsNil(o.SecretStoreRef.Get()) {
+		var ret SecretStoreRefInput
+		return ret
+	}
+	return *o.SecretStoreRef.Get()
+}
+
+// GetSecretStoreRefOk returns a tuple with the SecretStoreRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateAppServiceEnvVarInput) GetSecretStoreRefOk() (*SecretStoreRefInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SecretStoreRef.Get(), o.SecretStoreRef.IsSet()
+}
+
+// HasSecretStoreRef returns a boolean if a field has been set.
+func (o *UpdateAppServiceEnvVarInput) HasSecretStoreRef() bool {
+	if o != nil && o.SecretStoreRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretStoreRef gets a reference to the given NullableSecretStoreRefInput and assigns it to the SecretStoreRef field.
+func (o *UpdateAppServiceEnvVarInput) SetSecretStoreRef(v SecretStoreRefInput) {
+	o.SecretStoreRef.Set(&v)
+}
+// SetSecretStoreRefNil sets the value for SecretStoreRef to be an explicit nil
+func (o *UpdateAppServiceEnvVarInput) SetSecretStoreRefNil() {
+	o.SecretStoreRef.Set(nil)
+}
+
+// UnsetSecretStoreRef ensures that no value is present for SecretStoreRef, not even an explicit nil
+func (o *UpdateAppServiceEnvVarInput) UnsetSecretStoreRef() {
+	o.SecretStoreRef.Unset()
+}
+
 func (o UpdateAppServiceEnvVarInput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -216,6 +259,9 @@ func (o UpdateAppServiceEnvVarInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Build.IsSet() {
 		toSerialize["build"] = o.Build.Get()
+	}
+	if o.SecretStoreRef.IsSet() {
+		toSerialize["secretStoreRef"] = o.SecretStoreRef.Get()
 	}
 	return toSerialize, nil
 }

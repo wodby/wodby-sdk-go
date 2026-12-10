@@ -7,16 +7,17 @@ Name | Type | Description | Notes
 **Workload** | Pointer to **NullableString** |  | [optional] 
 **Container** | Pointer to **NullableString** |  | [optional] 
 **Name** | **string** |  | 
-**Value** | **string** |  | 
+**Value** | Pointer to **NullableString** |  | [optional] 
 **Secret** | **bool** |  | 
 **Runtime** | Pointer to **NullableBool** |  | [optional] 
 **Build** | Pointer to **NullableBool** |  | [optional] 
+**SecretStoreRef** | Pointer to [**NullableSecretStoreRefInput**](SecretStoreRefInput.md) |  | [optional] 
 
 ## Methods
 
 ### NewNewAppServiceEnvVarInput
 
-`func NewNewAppServiceEnvVarInput(name string, value string, secret bool, ) *NewAppServiceEnvVarInput`
+`func NewNewAppServiceEnvVarInput(name string, secret bool, ) *NewAppServiceEnvVarInput`
 
 NewNewAppServiceEnvVarInput instantiates a new NewAppServiceEnvVarInput object
 This constructor will assign default values to properties that have it defined,
@@ -140,7 +141,22 @@ and a boolean to check if the value has been set.
 
 SetValue sets Value field to given value.
 
+### HasValue
 
+`func (o *NewAppServiceEnvVarInput) HasValue() bool`
+
+HasValue returns a boolean if a field has been set.
+
+### SetValueNil
+
+`func (o *NewAppServiceEnvVarInput) SetValueNil(b bool)`
+
+ SetValueNil sets the value for Value to be an explicit nil
+
+### UnsetValue
+`func (o *NewAppServiceEnvVarInput) UnsetValue()`
+
+UnsetValue ensures that no value is present for Value, not even an explicit nil
 ### GetSecret
 
 `func (o *NewAppServiceEnvVarInput) GetSecret() bool`
@@ -231,6 +247,41 @@ HasBuild returns a boolean if a field has been set.
 `func (o *NewAppServiceEnvVarInput) UnsetBuild()`
 
 UnsetBuild ensures that no value is present for Build, not even an explicit nil
+### GetSecretStoreRef
+
+`func (o *NewAppServiceEnvVarInput) GetSecretStoreRef() SecretStoreRefInput`
+
+GetSecretStoreRef returns the SecretStoreRef field if non-nil, zero value otherwise.
+
+### GetSecretStoreRefOk
+
+`func (o *NewAppServiceEnvVarInput) GetSecretStoreRefOk() (*SecretStoreRefInput, bool)`
+
+GetSecretStoreRefOk returns a tuple with the SecretStoreRef field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretStoreRef
+
+`func (o *NewAppServiceEnvVarInput) SetSecretStoreRef(v SecretStoreRefInput)`
+
+SetSecretStoreRef sets SecretStoreRef field to given value.
+
+### HasSecretStoreRef
+
+`func (o *NewAppServiceEnvVarInput) HasSecretStoreRef() bool`
+
+HasSecretStoreRef returns a boolean if a field has been set.
+
+### SetSecretStoreRefNil
+
+`func (o *NewAppServiceEnvVarInput) SetSecretStoreRefNil(b bool)`
+
+ SetSecretStoreRefNil sets the value for SecretStoreRef to be an explicit nil
+
+### UnsetSecretStoreRef
+`func (o *NewAppServiceEnvVarInput) UnsetSecretStoreRef()`
+
+UnsetSecretStoreRef ensures that no value is present for SecretStoreRef, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

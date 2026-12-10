@@ -29,6 +29,7 @@ type AppServiceEnvVar struct {
 	Name string `json:"name"`
 	Value string `json:"value"`
 	ValueSecretId NullableInt32 `json:"valueSecretId,omitempty"`
+	SecretStoreRef NullableSecretStoreRef `json:"secretStoreRef,omitempty"`
 	Runtime bool `json:"runtime"`
 	Build bool `json:"build"`
 	EnvType NullableString `json:"envType,omitempty"`
@@ -249,6 +250,48 @@ func (o *AppServiceEnvVar) UnsetValueSecretId() {
 	o.ValueSecretId.Unset()
 }
 
+// GetSecretStoreRef returns the SecretStoreRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AppServiceEnvVar) GetSecretStoreRef() SecretStoreRef {
+	if o == nil || IsNil(o.SecretStoreRef.Get()) {
+		var ret SecretStoreRef
+		return ret
+	}
+	return *o.SecretStoreRef.Get()
+}
+
+// GetSecretStoreRefOk returns a tuple with the SecretStoreRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AppServiceEnvVar) GetSecretStoreRefOk() (*SecretStoreRef, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SecretStoreRef.Get(), o.SecretStoreRef.IsSet()
+}
+
+// HasSecretStoreRef returns a boolean if a field has been set.
+func (o *AppServiceEnvVar) HasSecretStoreRef() bool {
+	if o != nil && o.SecretStoreRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretStoreRef gets a reference to the given NullableSecretStoreRef and assigns it to the SecretStoreRef field.
+func (o *AppServiceEnvVar) SetSecretStoreRef(v SecretStoreRef) {
+	o.SecretStoreRef.Set(&v)
+}
+// SetSecretStoreRefNil sets the value for SecretStoreRef to be an explicit nil
+func (o *AppServiceEnvVar) SetSecretStoreRefNil() {
+	o.SecretStoreRef.Set(nil)
+}
+
+// UnsetSecretStoreRef ensures that no value is present for SecretStoreRef, not even an explicit nil
+func (o *AppServiceEnvVar) UnsetSecretStoreRef() {
+	o.SecretStoreRef.Unset()
+}
+
 // GetRuntime returns the Runtime field value
 func (o *AppServiceEnvVar) GetRuntime() bool {
 	if o == nil {
@@ -441,6 +484,9 @@ func (o AppServiceEnvVar) ToMap() (map[string]interface{}, error) {
 	toSerialize["value"] = o.Value
 	if o.ValueSecretId.IsSet() {
 		toSerialize["valueSecretId"] = o.ValueSecretId.Get()
+	}
+	if o.SecretStoreRef.IsSet() {
+		toSerialize["secretStoreRef"] = o.SecretStoreRef.Get()
 	}
 	toSerialize["runtime"] = o.Runtime
 	toSerialize["build"] = o.Build

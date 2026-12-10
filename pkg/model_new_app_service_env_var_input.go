@@ -19,15 +19,16 @@ import (
 // checks if the NewAppServiceEnvVarInput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NewAppServiceEnvVarInput{}
 
-// NewAppServiceEnvVarInput struct for NewAppServiceEnvVarInput
+// NewAppServiceEnvVarInput Pass either value or secretStoreRef.
 type NewAppServiceEnvVarInput struct {
 	Workload NullableString `json:"workload,omitempty"`
 	Container NullableString `json:"container,omitempty"`
 	Name string `json:"name"`
-	Value string `json:"value"`
+	Value NullableString `json:"value,omitempty"`
 	Secret bool `json:"secret"`
 	Runtime NullableBool `json:"runtime,omitempty"`
 	Build NullableBool `json:"build,omitempty"`
+	SecretStoreRef NullableSecretStoreRefInput `json:"secretStoreRef,omitempty"`
 }
 
 type _NewAppServiceEnvVarInput NewAppServiceEnvVarInput
@@ -36,10 +37,9 @@ type _NewAppServiceEnvVarInput NewAppServiceEnvVarInput
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNewAppServiceEnvVarInput(name string, value string, secret bool) *NewAppServiceEnvVarInput {
+func NewNewAppServiceEnvVarInput(name string, secret bool) *NewAppServiceEnvVarInput {
 	this := NewAppServiceEnvVarInput{}
 	this.Name = name
-	this.Value = value
 	this.Secret = secret
 	return &this
 }
@@ -160,28 +160,46 @@ func (o *NewAppServiceEnvVarInput) SetName(v string) {
 	o.Name = v
 }
 
-// GetValue returns the Value field value
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *NewAppServiceEnvVarInput) GetValue() string {
-	if o == nil {
+	if o == nil || IsNil(o.Value.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Value
+	return *o.Value.Get()
 }
 
-// GetValueOk returns a tuple with the Value field value
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *NewAppServiceEnvVarInput) GetValueOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Value, true
+	return o.Value.Get(), o.Value.IsSet()
 }
 
-// SetValue sets field value
+// HasValue returns a boolean if a field has been set.
+func (o *NewAppServiceEnvVarInput) HasValue() bool {
+	if o != nil && o.Value.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given NullableString and assigns it to the Value field.
 func (o *NewAppServiceEnvVarInput) SetValue(v string) {
-	o.Value = v
+	o.Value.Set(&v)
+}
+// SetValueNil sets the value for Value to be an explicit nil
+func (o *NewAppServiceEnvVarInput) SetValueNil() {
+	o.Value.Set(nil)
+}
+
+// UnsetValue ensures that no value is present for Value, not even an explicit nil
+func (o *NewAppServiceEnvVarInput) UnsetValue() {
+	o.Value.Unset()
 }
 
 // GetSecret returns the Secret field value
@@ -292,6 +310,48 @@ func (o *NewAppServiceEnvVarInput) UnsetBuild() {
 	o.Build.Unset()
 }
 
+// GetSecretStoreRef returns the SecretStoreRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NewAppServiceEnvVarInput) GetSecretStoreRef() SecretStoreRefInput {
+	if o == nil || IsNil(o.SecretStoreRef.Get()) {
+		var ret SecretStoreRefInput
+		return ret
+	}
+	return *o.SecretStoreRef.Get()
+}
+
+// GetSecretStoreRefOk returns a tuple with the SecretStoreRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NewAppServiceEnvVarInput) GetSecretStoreRefOk() (*SecretStoreRefInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SecretStoreRef.Get(), o.SecretStoreRef.IsSet()
+}
+
+// HasSecretStoreRef returns a boolean if a field has been set.
+func (o *NewAppServiceEnvVarInput) HasSecretStoreRef() bool {
+	if o != nil && o.SecretStoreRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSecretStoreRef gets a reference to the given NullableSecretStoreRefInput and assigns it to the SecretStoreRef field.
+func (o *NewAppServiceEnvVarInput) SetSecretStoreRef(v SecretStoreRefInput) {
+	o.SecretStoreRef.Set(&v)
+}
+// SetSecretStoreRefNil sets the value for SecretStoreRef to be an explicit nil
+func (o *NewAppServiceEnvVarInput) SetSecretStoreRefNil() {
+	o.SecretStoreRef.Set(nil)
+}
+
+// UnsetSecretStoreRef ensures that no value is present for SecretStoreRef, not even an explicit nil
+func (o *NewAppServiceEnvVarInput) UnsetSecretStoreRef() {
+	o.SecretStoreRef.Unset()
+}
+
 func (o NewAppServiceEnvVarInput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -309,13 +369,18 @@ func (o NewAppServiceEnvVarInput) ToMap() (map[string]interface{}, error) {
 		toSerialize["container"] = o.Container.Get()
 	}
 	toSerialize["name"] = o.Name
-	toSerialize["value"] = o.Value
+	if o.Value.IsSet() {
+		toSerialize["value"] = o.Value.Get()
+	}
 	toSerialize["secret"] = o.Secret
 	if o.Runtime.IsSet() {
 		toSerialize["runtime"] = o.Runtime.Get()
 	}
 	if o.Build.IsSet() {
 		toSerialize["build"] = o.Build.Get()
+	}
+	if o.SecretStoreRef.IsSet() {
+		toSerialize["secretStoreRef"] = o.SecretStoreRef.Get()
 	}
 	return toSerialize, nil
 }
@@ -326,7 +391,6 @@ func (o *NewAppServiceEnvVarInput) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"name",
-		"value",
 		"secret",
 	}
 

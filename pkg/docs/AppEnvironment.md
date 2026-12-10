@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **MaintenanceModeActive** | **bool** |  | 
 **ConfigurationReady** | **bool** |  | 
 **ConfigurationIssues** | [**[]AppServiceConfigurationIssue**](AppServiceConfigurationIssue.md) |  | 
+**StackRolloutDeadline** | Pointer to **time.Time** | When the upgrade window deploys stack upgrade changes that still wait under the next_deployment rollout. Absent when nothing waits. | [optional] 
 **Settings** | Pointer to [**AppEnvironmentSettings**](AppEnvironmentSettings.md) |  | [optional] 
 **Preview** | Pointer to [**NullableAppEnvironmentPreview**](AppEnvironmentPreview.md) |  | [optional] 
 **Permissions** | Pointer to [**AppEnvironmentPermissions**](AppEnvironmentPermissions.md) |  | [optional] 
@@ -682,6 +683,31 @@ and a boolean to check if the value has been set.
 
 SetConfigurationIssues sets ConfigurationIssues field to given value.
 
+
+### GetStackRolloutDeadline
+
+`func (o *AppEnvironment) GetStackRolloutDeadline() time.Time`
+
+GetStackRolloutDeadline returns the StackRolloutDeadline field if non-nil, zero value otherwise.
+
+### GetStackRolloutDeadlineOk
+
+`func (o *AppEnvironment) GetStackRolloutDeadlineOk() (*time.Time, bool)`
+
+GetStackRolloutDeadlineOk returns a tuple with the StackRolloutDeadline field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStackRolloutDeadline
+
+`func (o *AppEnvironment) SetStackRolloutDeadline(v time.Time)`
+
+SetStackRolloutDeadline sets StackRolloutDeadline field to given value.
+
+### HasStackRolloutDeadline
+
+`func (o *AppEnvironment) HasStackRolloutDeadline() bool`
+
+HasStackRolloutDeadline returns a boolean if a field has been set.
 
 ### GetSettings
 

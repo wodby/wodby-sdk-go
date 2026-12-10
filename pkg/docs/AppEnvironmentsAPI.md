@@ -18,6 +18,7 @@ Method | HTTP request | Description
 [**GetAppEnvironmentByName**](AppEnvironmentsAPI.md#GetAppEnvironmentByName) | **Get** /app-environments/by-name/{appName}/{environmentName} | Get app environment by name
 [**GetAppEnvironmentCICDSettings**](AppEnvironmentsAPI.md#GetAppEnvironmentCICDSettings) | **Get** /app-environments/cicd-settings/{id} | Get app environment CI/CD settings
 [**GetAppEnvironmentMigration**](AppEnvironmentsAPI.md#GetAppEnvironmentMigration) | **Get** /app-environment-migrations/{id} | Get app environment migration
+[**GetAppEnvironmentSecretStore**](AppEnvironmentsAPI.md#GetAppEnvironmentSecretStore) | **Get** /app-environments/secret-store/{id} | Get app environment secret store
 [**GetAppEnvironmentStackUpgradeChangelog**](AppEnvironmentsAPI.md#GetAppEnvironmentStackUpgradeChangelog) | **Get** /app-environment-stack-upgrade-changelogs/{id} | Preview app environment stack upgrade
 [**GetWorkspaceConnection**](AppEnvironmentsAPI.md#GetWorkspaceConnection) | **Get** /workspaces/{id}/connection | Get workspace SSH connection
 [**GetWorkspaceGitDiff**](AppEnvironmentsAPI.md#GetWorkspaceGitDiff) | **Get** /workspaces/{id}/git-diff | Get workspace file diff
@@ -43,6 +44,7 @@ Method | HTTP request | Description
 [**UpdateAppEnvironment**](AppEnvironmentsAPI.md#UpdateAppEnvironment) | **Put** /app-environments/{id} | Update app environment
 [**UpdateAppEnvironmentCICDSettings**](AppEnvironmentsAPI.md#UpdateAppEnvironmentCICDSettings) | **Put** /app-environments/cicd-settings/{id} | Update app environment CI/CD settings
 [**UpdateAppEnvironmentMaintenanceMode**](AppEnvironmentsAPI.md#UpdateAppEnvironmentMaintenanceMode) | **Put** /app-environments/{id}/actions/maintenance-mode | Update app environment maintenance mode
+[**UpdateAppEnvironmentSecretStore**](AppEnvironmentsAPI.md#UpdateAppEnvironmentSecretStore) | **Put** /app-environments/secret-store/{id} | Update app environment secret store
 [**UpdateAppEnvironmentSettings**](AppEnvironmentsAPI.md#UpdateAppEnvironmentSettings) | **Put** /app-environments/settings/{id} | Update app environment settings
 [**UpgradeAppEnvironmentStack**](AppEnvironmentsAPI.md#UpgradeAppEnvironmentStack) | **Post** /app-environments/{id}/actions/upgrade-stack | Upgrade app environment stack
 [**WorkspaceEligibility**](AppEnvironmentsAPI.md#WorkspaceEligibility) | **Post** /workspace-eligibility | Check workspace service eligibility
@@ -1015,6 +1017,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AppEnvironmentMigration**](AppEnvironmentMigration.md)
+
+### Authorization
+
+[apiKeyHeader](../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetAppEnvironmentSecretStore
+
+> AppEnvironmentSecretStore GetAppEnvironmentSecretStore(ctx, id).Execute()
+
+Get app environment secret store
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/wodby/wodby-sdk-go/v4/pkg"
+)
+
+func main() {
+	id := int32(56) // int32 | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AppEnvironmentsAPI.GetAppEnvironmentSecretStore(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AppEnvironmentsAPI.GetAppEnvironmentSecretStore``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAppEnvironmentSecretStore`: AppEnvironmentSecretStore
+	fmt.Fprintf(os.Stdout, "Response from `AppEnvironmentsAPI.GetAppEnvironmentSecretStore`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAppEnvironmentSecretStoreRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**AppEnvironmentSecretStore**](AppEnvironmentSecretStore.md)
 
 ### Authorization
 
@@ -2783,6 +2855,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResult**](OperationResult.md)
+
+### Authorization
+
+[apiKeyHeader](../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateAppEnvironmentSecretStore
+
+> AppEnvironmentSecretStore UpdateAppEnvironmentSecretStore(ctx, id).AppEnvironmentSecretStoreInput(appEnvironmentSecretStoreInput).Execute()
+
+Update app environment secret store
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/wodby/wodby-sdk-go/v4/pkg"
+)
+
+func main() {
+	id := int32(56) // int32 | 
+	appEnvironmentSecretStoreInput := *openapiclient.NewAppEnvironmentSecretStoreInput(int32(123)) // AppEnvironmentSecretStoreInput | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AppEnvironmentsAPI.UpdateAppEnvironmentSecretStore(context.Background(), id).AppEnvironmentSecretStoreInput(appEnvironmentSecretStoreInput).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AppEnvironmentsAPI.UpdateAppEnvironmentSecretStore``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateAppEnvironmentSecretStore`: AppEnvironmentSecretStore
+	fmt.Fprintf(os.Stdout, "Response from `AppEnvironmentsAPI.UpdateAppEnvironmentSecretStore`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **int32** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateAppEnvironmentSecretStoreRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **appEnvironmentSecretStoreInput** | [**AppEnvironmentSecretStoreInput**](AppEnvironmentSecretStoreInput.md) |  | 
+
+### Return type
+
+[**AppEnvironmentSecretStore**](AppEnvironmentSecretStore.md)
 
 ### Authorization
 

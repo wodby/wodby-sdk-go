@@ -24,6 +24,11 @@ type AppEnvironmentAutoStackUpgradeSettings struct {
 	Enabled bool `json:"enabled"`
 	UpgradeSettings *AppEnvironmentStackUpgradeSettings `json:"upgradeSettings,omitempty"`
 	TimeWindow *AutomationTimeWindow `json:"timeWindow,omitempty"`
+	Rollout AppStackAutoUpgradeRollout `json:"rollout"`
+	// With the next_deployment rollout, how many days changes may wait for a deployment before the upgrade window deploys them.
+	MaxDeferralDays int32 `json:"maxDeferralDays"`
+	// Whether services whose build inputs changed are built before they are deployed. When false, they keep their last deployed image until their next build, unless the upgrade moved them to another runtime version.
+	Rebuild bool `json:"rebuild"`
 }
 
 type _AppEnvironmentAutoStackUpgradeSettings AppEnvironmentAutoStackUpgradeSettings
@@ -32,9 +37,12 @@ type _AppEnvironmentAutoStackUpgradeSettings AppEnvironmentAutoStackUpgradeSetti
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAppEnvironmentAutoStackUpgradeSettings(enabled bool) *AppEnvironmentAutoStackUpgradeSettings {
+func NewAppEnvironmentAutoStackUpgradeSettings(enabled bool, rollout AppStackAutoUpgradeRollout, maxDeferralDays int32, rebuild bool) *AppEnvironmentAutoStackUpgradeSettings {
 	this := AppEnvironmentAutoStackUpgradeSettings{}
 	this.Enabled = enabled
+	this.Rollout = rollout
+	this.MaxDeferralDays = maxDeferralDays
+	this.Rebuild = rebuild
 	return &this
 }
 
@@ -134,6 +142,78 @@ func (o *AppEnvironmentAutoStackUpgradeSettings) SetTimeWindow(v AutomationTimeW
 	o.TimeWindow = &v
 }
 
+// GetRollout returns the Rollout field value
+func (o *AppEnvironmentAutoStackUpgradeSettings) GetRollout() AppStackAutoUpgradeRollout {
+	if o == nil {
+		var ret AppStackAutoUpgradeRollout
+		return ret
+	}
+
+	return o.Rollout
+}
+
+// GetRolloutOk returns a tuple with the Rollout field value
+// and a boolean to check if the value has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettings) GetRolloutOk() (*AppStackAutoUpgradeRollout, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Rollout, true
+}
+
+// SetRollout sets field value
+func (o *AppEnvironmentAutoStackUpgradeSettings) SetRollout(v AppStackAutoUpgradeRollout) {
+	o.Rollout = v
+}
+
+// GetMaxDeferralDays returns the MaxDeferralDays field value
+func (o *AppEnvironmentAutoStackUpgradeSettings) GetMaxDeferralDays() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.MaxDeferralDays
+}
+
+// GetMaxDeferralDaysOk returns a tuple with the MaxDeferralDays field value
+// and a boolean to check if the value has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettings) GetMaxDeferralDaysOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.MaxDeferralDays, true
+}
+
+// SetMaxDeferralDays sets field value
+func (o *AppEnvironmentAutoStackUpgradeSettings) SetMaxDeferralDays(v int32) {
+	o.MaxDeferralDays = v
+}
+
+// GetRebuild returns the Rebuild field value
+func (o *AppEnvironmentAutoStackUpgradeSettings) GetRebuild() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Rebuild
+}
+
+// GetRebuildOk returns a tuple with the Rebuild field value
+// and a boolean to check if the value has been set.
+func (o *AppEnvironmentAutoStackUpgradeSettings) GetRebuildOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Rebuild, true
+}
+
+// SetRebuild sets field value
+func (o *AppEnvironmentAutoStackUpgradeSettings) SetRebuild(v bool) {
+	o.Rebuild = v
+}
+
 func (o AppEnvironmentAutoStackUpgradeSettings) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -151,6 +231,9 @@ func (o AppEnvironmentAutoStackUpgradeSettings) ToMap() (map[string]interface{},
 	if !IsNil(o.TimeWindow) {
 		toSerialize["timeWindow"] = o.TimeWindow
 	}
+	toSerialize["rollout"] = o.Rollout
+	toSerialize["maxDeferralDays"] = o.MaxDeferralDays
+	toSerialize["rebuild"] = o.Rebuild
 	return toSerialize, nil
 }
 
@@ -160,6 +243,9 @@ func (o *AppEnvironmentAutoStackUpgradeSettings) UnmarshalJSON(data []byte) (err
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"enabled",
+		"rollout",
+		"maxDeferralDays",
+		"rebuild",
 	}
 
 	allProperties := make(map[string]interface{})

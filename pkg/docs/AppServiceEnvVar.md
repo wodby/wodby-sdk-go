@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Value** | **string** |  | 
 **ValueSecretId** | Pointer to **NullableInt32** |  | [optional] 
+**SecretStoreRef** | Pointer to [**NullableSecretStoreRef**](SecretStoreRef.md) |  | [optional] 
 **Runtime** | **bool** |  | 
 **Build** | **bool** |  | 
 **EnvType** | Pointer to **NullableString** |  | [optional] 
@@ -191,6 +192,41 @@ HasValueSecretId returns a boolean if a field has been set.
 `func (o *AppServiceEnvVar) UnsetValueSecretId()`
 
 UnsetValueSecretId ensures that no value is present for ValueSecretId, not even an explicit nil
+### GetSecretStoreRef
+
+`func (o *AppServiceEnvVar) GetSecretStoreRef() SecretStoreRef`
+
+GetSecretStoreRef returns the SecretStoreRef field if non-nil, zero value otherwise.
+
+### GetSecretStoreRefOk
+
+`func (o *AppServiceEnvVar) GetSecretStoreRefOk() (*SecretStoreRef, bool)`
+
+GetSecretStoreRefOk returns a tuple with the SecretStoreRef field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSecretStoreRef
+
+`func (o *AppServiceEnvVar) SetSecretStoreRef(v SecretStoreRef)`
+
+SetSecretStoreRef sets SecretStoreRef field to given value.
+
+### HasSecretStoreRef
+
+`func (o *AppServiceEnvVar) HasSecretStoreRef() bool`
+
+HasSecretStoreRef returns a boolean if a field has been set.
+
+### SetSecretStoreRefNil
+
+`func (o *AppServiceEnvVar) SetSecretStoreRefNil(b bool)`
+
+ SetSecretStoreRefNil sets the value for SecretStoreRef to be an explicit nil
+
+### UnsetSecretStoreRef
+`func (o *AppServiceEnvVar) UnsetSecretStoreRef()`
+
+UnsetSecretStoreRef ensures that no value is present for SecretStoreRef, not even an explicit nil
 ### GetRuntime
 
 `func (o *AppServiceEnvVar) GetRuntime() bool`
