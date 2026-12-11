@@ -48,6 +48,10 @@ docs/AgentChatMessage.md
 docs/AgentChatMessageRequest.md
 docs/AgentChatToolTarget.md
 docs/AgentChatsAPI.md
+docs/AlertDestination.md
+docs/AlertDestinationInput.md
+docs/AlertRecipients.md
+docs/AlertRecipientsInput.md
 docs/App.md
 docs/AppAccess.md
 docs/AppAccessCleanup.md
@@ -567,6 +571,10 @@ model_agent_chat_detail.go
 model_agent_chat_message.go
 model_agent_chat_message_request.go
 model_agent_chat_tool_target.go
+model_alert_destination.go
+model_alert_destination_input.go
+model_alert_recipients.go
+model_alert_recipients_input.go
 model_app.go
 model_app_access.go
 model_app_access_cleanup.go

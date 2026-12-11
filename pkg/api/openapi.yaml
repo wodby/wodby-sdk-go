@@ -11984,6 +11984,250 @@ paths:
       summary: Update custom resource preset
       tags:
       - app-services
+  /alert-destinations:
+    get:
+      description: "Returns the members and email addresses the organization can send\
+        \ alerts to, oldest first. Needs organization-wide view access."
+      operationId: listAlertDestinations
+      parameters:
+      - description: "Optional for API-key requests; defaults to the API key's organization.\
+          \ If provided, it must match the key's organization."
+        explode: true
+        in: query
+        name: orgId
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/AlertDestination'
+                type: array
+          description: Alert destinations
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+        "4XX":
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+      summary: List alert destinations
+      tags:
+      - orgs
+    post:
+      description: "Adds a member or an email address to the organization's alert\
+        \ destinations, up to 20. An email address receives a confirmation email and\
+        \ gets no alert until its owner confirms it. Organization owners and admins\
+        \ only."
+      operationId: createAlertDestination
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertDestinationInput'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertDestination'
+          description: Created destination
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+        "4XX":
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+      summary: Create alert destination
+      tags:
+      - orgs
+  /alert-destinations/{id}:
+    delete:
+      description: Removes a destination from the organization and from every recipients
+        list. A list left empty falls back to the wider one. Organization owners and
+        admins only.
+      operationId: deleteAlertDestination
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResult'
+          description: Deleted
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+        "4XX":
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+      summary: Delete alert destination
+      tags:
+      - orgs
+  /alert-destinations/{id}/actions/resend-confirmation:
+    post:
+      description: "Sends an email destination a new confirmation link, at most once\
+        \ every 5 minutes, also after its owner stopped alerts. Organization owners\
+        \ and admins only."
+      operationId: resendAlertDestinationConfirmation
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertDestination'
+          description: Destination
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+        "4XX":
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+      summary: Resend alert destination confirmation
+      tags:
+      - orgs
+  /alert-recipients:
+    get:
+      description: "Returns who receives a notification in a scope, its own list,\
+        \ else the organization's, else the organization's owners and admins. Needs\
+        \ organization-wide view access, and view access to a domain's environment."
+      operationId: getAlertRecipients
+      parameters:
+      - description: "Optional for API-key requests; defaults to the API key's organization.\
+          \ If provided, it must match the key's organization."
+        explode: true
+        in: query
+        name: orgId
+        required: false
+        schema:
+          type: integer
+        style: form
+      - explode: true
+        in: query
+        name: notification
+        required: true
+        schema:
+          enum:
+          - UPTIME_CHECK
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: scope
+        required: true
+        schema:
+          enum:
+          - ORG
+          - UPTIME_CHECK
+          type: string
+        style: form
+      - description: The uptime check's ID for scope UPTIME_CHECK.
+        explode: true
+        in: query
+        name: scopeId
+        required: false
+        schema:
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRecipients'
+          description: Recipients
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+        "4XX":
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+      summary: Get alert recipients
+      tags:
+      - orgs
+    put:
+      description: "Sets who receives a notification in a scope. An empty list removes\
+        \ the scope's own list, so the wider one applies again. The organization's\
+        \ list needs an owner or admin; a domain's list needs permission to change\
+        \ its environment."
+      operationId: setAlertRecipients
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlertRecipientsInput'
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertRecipients'
+          description: Recipients
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+        "4XX":
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Error response
+      summary: Set alert recipients
+      tags:
+      - orgs
   /catalog/infra-stacks:
     get:
       description: Returns the infrastructure stacks Wodby installs on clusters of
@@ -37785,6 +38029,175 @@ components:
           items:
             type: string
           type: array
+      type: object
+    AlertDestination:
+      example:
+        createdAt: 2000-01-23T04:56:07.000+00:00
+        unsubscribedAt: 2000-01-23T04:56:07.000+00:00
+        confirmationSentAt: 2000-01-23T04:56:07.000+00:00
+        kind: MEMBER
+        name: name
+        active: true
+        id: 0
+        confirmedAt: 2000-01-23T04:56:07.000+00:00
+        userId: 6
+        email: email
+      properties:
+        id:
+          type: integer
+        kind:
+          enum:
+          - MEMBER
+          - EMAIL
+          type: string
+        name:
+          description: "The member's name, or an optional label for an email address."
+          type: string
+        userId:
+          description: "The member, for a MEMBER destination."
+          nullable: true
+          type: integer
+        email:
+          description: "Where alerts go, the member's primary email address or the\
+            \ email destination's address."
+          nullable: true
+          type: string
+        active:
+          description: "Whether alerts are sent to it, always for a member, and for\
+            \ an email address once confirmed and until it unsubscribes."
+          type: boolean
+        confirmedAt:
+          format: date-time
+          nullable: true
+          type: string
+        unsubscribedAt:
+          format: date-time
+          nullable: true
+          type: string
+        confirmationSentAt:
+          description: When the last confirmation email was sent. Another can be sent
+            5 minutes later.
+          format: date-time
+          nullable: true
+          type: string
+        createdAt:
+          format: date-time
+          type: string
+      required:
+      - active
+      - confirmationSentAt
+      - confirmedAt
+      - createdAt
+      - email
+      - id
+      - kind
+      - name
+      - unsubscribedAt
+      - userId
+      type: object
+    AlertDestinationInput:
+      example:
+        kind: MEMBER
+        name: name
+        userId: 6
+        orgId: 0
+        email: email
+      properties:
+        orgId:
+          type: integer
+        kind:
+          enum:
+          - MEMBER
+          - EMAIL
+          type: string
+        name:
+          description: A label for an email address. A member destination uses the
+            member's name when it is empty.
+          type: string
+        userId:
+          description: "The member, for kind MEMBER."
+          type: integer
+        email:
+          description: "The address, for kind EMAIL. It receives a confirmation email."
+          type: string
+      required:
+      - kind
+      - orgId
+      type: object
+    AlertRecipients:
+      example:
+        inherited: true
+        destinations:
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          unsubscribedAt: 2000-01-23T04:56:07.000+00:00
+          confirmationSentAt: 2000-01-23T04:56:07.000+00:00
+          kind: MEMBER
+          name: name
+          active: true
+          id: 0
+          confirmedAt: 2000-01-23T04:56:07.000+00:00
+          userId: 6
+          email: email
+        - createdAt: 2000-01-23T04:56:07.000+00:00
+          unsubscribedAt: 2000-01-23T04:56:07.000+00:00
+          confirmationSentAt: 2000-01-23T04:56:07.000+00:00
+          kind: MEMBER
+          name: name
+          active: true
+          id: 0
+          confirmedAt: 2000-01-23T04:56:07.000+00:00
+          userId: 6
+          email: email
+      properties:
+        inherited:
+          description: "Whether the scope has no list of its own. Then the organization's\
+            \ list applies, and without one the organization's owners and admins."
+          type: boolean
+        destinations:
+          description: The destinations that receive the notification. Empty when
+            the owners and admins receive it.
+          items:
+            $ref: '#/components/schemas/AlertDestination'
+          type: array
+      required:
+      - destinations
+      - inherited
+      type: object
+    AlertRecipientsInput:
+      example:
+        destinationIds:
+        - 1
+        - 1
+        notification: UPTIME_CHECK
+        scopeId: 6
+        scope: ORG
+        orgId: 0
+      properties:
+        orgId:
+          type: integer
+        notification:
+          enum:
+          - UPTIME_CHECK
+          type: string
+        scope:
+          enum:
+          - ORG
+          - UPTIME_CHECK
+          type: string
+        scopeId:
+          description: The uptime check's ID for scope UPTIME_CHECK.
+          type: integer
+        destinationIds:
+          description: The destinations that receive the notification. An empty list
+            removes the scope's own list.
+          items:
+            type: integer
+          type: array
+      required:
+      - destinationIds
+      - notification
+      - orgId
+      - scope
       type: object
     ResourcePreset:
       example:
